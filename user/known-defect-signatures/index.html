@@ -707,6 +707,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../bags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bags overrides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../metamorphic-testing/" class="md-nav__link">
         
   
@@ -1155,6 +1183,28 @@
     <span class="md-ellipsis">
       
         7.6. tlx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-tla-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. tla-rs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-irontla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. IronTLA
       
     </span>
   </a>
@@ -1661,6 +1711,28 @@
     <span class="md-ellipsis">
       
         7.6. tlx
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#77-tla-rs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.7. tla-rs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#78-irontla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.8. IronTLA
       
     </span>
   </a>
@@ -2394,7 +2466,16 @@ Manyan <code>v0.21.0</code> fixes both; with them every Manyan finding is closed
 <code>everystate-001</code>, <code>UNCHANGED</code> of an expression with a <code>LET</code>, is a shape that no signature has
 been measured for. <code>everystate-002</code> and <code>everystate-003</code> depend on run-time values: an
 evaluation error in the consequent of <code>[]P ~&gt; Q</code> or in <code>A</code> of <code>&lt;&lt;A&gt;&gt;_v</code>. <code>everystate-004</code> is the
-exit status of every evaluation error. everystate <code>v0.4.7</code> fixes all four.</p>
+exit status of every evaluation error. everystate <code>v0.4.7</code> fixes all four.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-005.md"><code>everystate-005</code></a>, found with <code>v0.4.7</code> in
+corpus102-everystate, has no signature either: it depends on an evaluation error in a property
+on two or more initial states.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-006.md"><code>everystate-006</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/everystate/everystate-008.md"><code>everystate-008</code></a>, found with <code>v0.4.7</code> in
+corpus103-everystate and still in <code>fa1dad3</code>, have none: <code>everystate-006</code>, a fingerprint shared by
+two sets of integers, depends on the values of a state; <code>everystate-007</code> needs a function
+constructor whose body fails at run time; <code>everystate-008</code> is the exit status of a violated
+property with <code>&lt;&gt;FALSE</code>, a shape that no signature has been measured for.</p>
 <h3 id="75-warpspec">7.5. WarpSpec<a class="headerlink" href="#75-warpspec" title="Permanent link">&para;</a></h3>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-001.md"><code>warpspec-001</code></a> and
 <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/warpspec/warpspec-002.md"><code>warpspec-002</code></a>, found with WarpSpec <code>6ba9097</code> in
@@ -2435,6 +2516,37 @@ outside its domain under <code>ENABLED</code>, which depends on run-time values;
 <code>ENABLED</code> formula, occurred once and is fixed in tlx <code>ca9b3ae</code>; <code>tlx-009</code> depends on whether
 tlx's interpreter evaluates the <code>IsFiniteSet</code>; <code>tlx-010</code> is a memory limit reached by values that
 grow at run time.</p>
+<h3 id="77-tla-rs">7.7. tla-rs<a class="headerlink" href="#77-tla-rs" title="Permanent link">&para;</a></h3>
+<p>Of the findings from corpus104-tls-rs, found with tla-rs <code>3d9db21</code> and still in <code>8713e0b</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-003.md"><code>tla-rs-003</code></a>, a comparison of <code>Int</code> or <code>Nat</code> with a
+finite set or either held in a state, is a reference of the <code>infinite-integer-set</code> signature.
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-001.md"><code>tla-rs-001</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-002.md"><code>tla-rs-002</code></a>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-004.md"><code>tla-rs-004</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/tla-rs/tla-rs-007.md"><code>tla-rs-007</code></a> have no signature, and no tla-rs database
+exists yet. <code>tla-rs-001</code> needs an <code>EXCEPT</code> path outside the function's domain, and <code>tla-rs-004</code>
+<code>0^0</code> or a result outside TLC's range, both at run time; <code>tla-rs-002</code>, <code>ENABLED</code> in an initial
+assignment, cannot be anchored to <code>Init</code>, as <code>tlx-002</code>. <code>tla-rs-005</code>, <code>tla-rs-006</code> and
+<code>tla-rs-007</code> need an evaluation error that TLC never meets: in <code>A</code> of a property <code>[][A]_v</code> on a
+step that leaves <code>v</code> unchanged, in the consequent of <code>FALSE ~&gt;</code>, as <code>tlx-006</code>, and in a fairness
+condition under a property without a liveness part.</p>
+<h3 id="78-irontla">7.8. IronTLA<a class="headerlink" href="#78-irontla" title="Permanent link">&para;</a></h3>
+<p>Of the findings from corpus105-irontla, found with IronTLA <code>5b91dac</code>,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-008.md"><code>irontla-008</code></a>, <code>Nat</code> or <code>Int</code> used as a value, is a
+reference of the <code>infinite-integer-set</code> signature. The other fourteen,
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-001.md"><code>irontla-001</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-007.md"><code>irontla-007</code></a> and
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-009.md"><code>irontla-009</code></a> to
+<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/findings/irontla/irontla-015.md"><code>irontla-015</code></a>, have no signature, and no IronTLA
+database exists yet. Three depend on the configured property, which signatures do not see:
+its state-level part (<code>irontla-002</code>), <code>A</code> of <code>[][A]_v</code> (<code>irontla-012</code>) and the order of
+liveness checking (<code>irontla-013</code>). <code>irontla-001</code> needs a constant subscript, which a pattern
+cannot tell from a variable. <code>irontla-003</code> and <code>irontla-005</code> depend on a whole action under
+<code>ENABLED</code> and on a whole temporal formula. <code>irontla-004</code> is a label with parameters, and labels
+are skipped. <code>irontla-006</code> is the constant formulas of <code>constant-false-invariant</code> and
+<code>constant-property-tlc-rejects</code>. <code>irontla-007</code> and <code>irontla-009</code> to <code>irontla-011</code> and
+<code>irontla-014</code> need an evaluation error at run time, and <code>irontla-015</code> a definition of <code>:=</code>,
+which generated modules do not contain.</p>
 <h2 id="background">Background<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <p><a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0006-known-defect-signatures.md">ADR 0006</a> records the design and its
 rationale.</p>

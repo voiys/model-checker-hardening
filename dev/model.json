@@ -1,7 +1,7 @@
 {
   "source" : {
     "repository" : "https://github.com/tlaplus/model-checker-hardening",
-    "commit" : "68911d6554b475ea71cc2794d585d4d644588e7c"
+    "commit" : "295b13e07f143d976e48ae86a6a455db2c7a7a66"
   },
   "decisions" : [ {
     "number" : "0001",
@@ -139,6 +139,10 @@
     "number" : "0034",
     "title" : "Replaying counterexamples as corpus inputs",
     "path" : "docs/decisions/0034-counterexample-replay.md"
+  }, {
+    "number" : "0035",
+    "title" : "Rules and libraries for TLC-internal defect classes",
+    "path" : "docs/decisions/0035-tlc-internal-defect-classes.md"
   } ],
   "modules" : [ {
     "name" : "common",
@@ -415,7 +419,7 @@
     "key" : false,
     "summary" : "Settings that `fuzztla init` writes only for a corpus that checks with Apalache (ADR 0029 §3), found in a corpus that does not.",
     "path" : "src/main/java/io/github/tlaplus/hardening/cli/ApalacheOnlySettings.java",
-    "line" : 16,
+    "line" : 18,
     "adrs" : [ "0029" ]
   }, {
     "name" : "io.github.tlaplus.hardening.cli.CommandDiagnostic",
@@ -515,7 +519,7 @@
     "key" : false,
     "summary" : "The configuration `fuzztla init` writes (ADR 0025 §1): the defaults, the shipped known-defect database, the settings that follow from the technique, and fresh seeds (ADR 0026).",
     "path" : "src/main/java/io/github/tlaplus/hardening/cli/InitialConfig.java",
-    "line" : 25,
+    "line" : 26,
     "adrs" : [ "0025", "0026" ]
   }, {
     "name" : "io.github.tlaplus.hardening.cli.KnownDefectReport",
@@ -1125,7 +1129,7 @@
     "key" : false,
     "summary" : "The `[metamorphic]` table (ADR 0016 §7, ADR 0017 §1, ADR 0027 §1): what an `mt` corpus reads besides the generator settings.",
     "path" : "src/main/java/io/github/tlaplus/hardening/config/MetamorphicConfig.java",
-    "line" : 18,
+    "line" : 19,
     "adrs" : [ "0016", "0017", "0027" ]
   }, {
     "name" : "io.github.tlaplus.hardening.config.MutatorConfig",
@@ -2125,7 +2129,7 @@
     "key" : true,
     "summary" : "Shared access to the state and recursive factories used by expression generator families.",
     "path" : "src/main/java/io/github/tlaplus/hardening/gen/engine/AbstractExprGenFactory.java",
-    "line" : 21,
+    "line" : 22,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.gen.engine.ActionGenFactory",
@@ -2885,7 +2889,7 @@
     "key" : false,
     "summary" : "The levels of formulas, as SANY checks them, that rules depend on (ADR 0017 §5.2, ADR 0027 §1, ir-generators.md §7.1).",
     "path" : "src/main/java/io/github/tlaplus/hardening/gen/rewrite/FormulaLevels.java",
-    "line" : 21,
+    "line" : 22,
     "adrs" : [ "0017", "0027" ]
   }, {
     "name" : "io.github.tlaplus.hardening.gen.rewrite.LabelPlacement",
@@ -2895,7 +2899,7 @@
     "key" : false,
     "summary" : "Where a rule's replacement may not carry a label of the node it rewrites.",
     "path" : "src/main/java/io/github/tlaplus/hardening/gen/rewrite/LabelPlacement.java",
-    "line" : 32,
+    "line" : 35,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.gen.rewrite.LetSpecialization",
@@ -2915,7 +2919,7 @@
     "key" : false,
     "summary" : "Computes the `RuleLevels` of a rule as its loader checks it (ADR 0027 §1).",
     "path" : "src/main/java/io/github/tlaplus/hardening/gen/rewrite/LevelAnalysis.java",
-    "line" : 17,
+    "line" : 22,
     "adrs" : [ "0027" ]
   }, {
     "name" : "io.github.tlaplus.hardening.gen.rewrite.MetamorphicPayload",
@@ -2995,7 +2999,7 @@
     "key" : true,
     "summary" : "One rewrite rule `F(p1, ..., pn) == A = B` or `A <=> B` of a rule module (ADR 0017 §2): the rewriter replaces an instance of `pattern` (A) with the same instance of ` replacement` (B).",
     "path" : "src/main/java/io/github/tlaplus/hardening/gen/rewrite/RewriteRule.java",
-    "line" : 29,
+    "line" : 30,
     "adrs" : [ "0017", "0023" ]
   }, {
     "name" : "io.github.tlaplus.hardening.gen.rewrite.Rewriter",
@@ -3355,7 +3359,7 @@
     "key" : true,
     "summary" : "How each model-checker stage builds its backend for one invocation.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/CheckerBackends.java",
-    "line" : 29,
+    "line" : 30,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.CorpusEntryCounts",
@@ -3795,7 +3799,7 @@
     "key" : true,
     "summary" : "Runs the generic checker of ADR 0033 as one native process per input, the lifecycle `ToolBackend` describes for TLC, but without a JVM.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericCheckerBackend.java",
-    "line" : 55,
+    "line" : 56,
     "adrs" : [ "0033" ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.generic.GenericConvention",
@@ -3817,6 +3821,16 @@
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericInvocation.java",
     "line" : 27,
     "adrs" : [ "0033" ]
+  }, {
+    "name" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
+    "packageName" : "io.github.tlaplus.hardening.workflow.generic",
+    "kind" : "CLASS",
+    "role" : null,
+    "key" : false,
+    "summary" : "The TLA+ modules of the operator library's classpath, which a generated module instantiates through an instance- or diff-linked operator.",
+    "path" : "src/main/java/io/github/tlaplus/hardening/workflow/generic/GenericLibraryModules.java",
+    "line" : 16,
+    "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.input.CandidateSource",
     "packageName" : "io.github.tlaplus.hardening.workflow.input",
@@ -3993,9 +4007,9 @@
     "kind" : "CLASS",
     "role" : null,
     "key" : false,
-    "summary" : "Materializes an ordered module search path as one source-only snapshot for SANY.",
+    "summary" : "Materializes an ordered module search path as one source-only snapshot: for SANY in Apalache's library preparation, and for a generic checker, which finds modules only beside the generated one.",
     "path" : "src/main/java/io/github/tlaplus/hardening/workflow/library/LibrarySources.java",
-    "line" : 18,
+    "line" : 21,
     "adrs" : [ ]
   }, {
     "name" : "io.github.tlaplus.hardening.workflow.library.LibraryTypechecker",
@@ -4676,6 +4690,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.cli.ApalacheOnlySettings",
+    "to" : "io.github.tlaplus.hardening.gen.rewrite.RuleFamily",
+    "kind" : "USES"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.ApalacheOnlySettings",
     "to" : "io.github.tlaplus.hardening.signature.KnownDefectDatabase",
     "kind" : "DEPENDS"
   }, {
@@ -5050,6 +5068,10 @@
     "from" : "io.github.tlaplus.hardening.cli.InitialConfig",
     "to" : "io.github.tlaplus.hardening.gen.InputKind",
     "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.cli.InitialConfig",
+    "to" : "io.github.tlaplus.hardening.gen.rewrite.RuleFamily",
+    "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.cli.InitialConfig",
     "to" : "io.github.tlaplus.hardening.signature.KnownDefectDatabase",
@@ -6146,6 +6168,10 @@
     "from" : "io.github.tlaplus.hardening.config.MetamorphicConfig",
     "to" : "io.github.tlaplus.hardening.gen.rewrite.RewriteLimits",
     "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.config.MetamorphicConfig",
+    "to" : "io.github.tlaplus.hardening.gen.rewrite.RuleFamily",
+    "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.config.MutatorConfig",
     "to" : "io.github.tlaplus.hardening.common.Preconditions",
@@ -11004,6 +11030,10 @@
     "kind" : "USES"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "to" : "io.github.tlaplus.hardening.config.OperatorLibraryConfig",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
     "to" : "io.github.tlaplus.hardening.config.SeedConfig",
     "kind" : "USES"
   }, {
@@ -11041,6 +11071,10 @@
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
     "to" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "kind" : "DEPENDS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
+    "to" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.CheckerBackends",
@@ -12480,6 +12514,10 @@
     "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
+    "to" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
+    "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericCheckerBackend",
     "to" : "io.github.tlaplus.hardening.workflow.spec.SpecArtifact",
     "kind" : "USES"
   }, {
@@ -12606,6 +12644,10 @@
     "from" : "io.github.tlaplus.hardening.workflow.generic.GenericInvocation",
     "to" : "io.github.tlaplus.hardening.workflow.worker.CheckRequest",
     "kind" : "HAS"
+  }, {
+    "from" : "io.github.tlaplus.hardening.workflow.generic.GenericLibraryModules",
+    "to" : "io.github.tlaplus.hardening.workflow.library.LibrarySources",
+    "kind" : "DEPENDS"
   }, {
     "from" : "io.github.tlaplus.hardening.workflow.input.CandidateSource",
     "to" : "io.github.tlaplus.hardening.corpus.GenerationMetadata",
@@ -14806,7 +14848,7 @@
   }, {
     "from" : "config",
     "to" : "gen",
-    "typePairs" : 42,
+    "typePairs" : 43,
     "allowed" : true,
     "implied" : true,
     "exampleFrom" : "io.github.tlaplus.hardening.config.ConfigSchema",
@@ -14918,7 +14960,7 @@
   }, {
     "from" : "workflow",
     "to" : "config",
-    "typePairs" : 97,
+    "typePairs" : 98,
     "allowed" : true,
     "implied" : false,
     "exampleFrom" : "io.github.tlaplus.hardening.workflow.AdoptableBase",
@@ -14942,11 +14984,11 @@
   }, {
     "from" : "cli",
     "to" : "gen",
-    "typePairs" : 13,
+    "typePairs" : 15,
     "allowed" : true,
     "implied" : true,
-    "exampleFrom" : "io.github.tlaplus.hardening.cli.DecodedInputRenderer",
-    "exampleTo" : "io.github.tlaplus.hardening.gen.GeneratedSpec"
+    "exampleFrom" : "io.github.tlaplus.hardening.cli.ApalacheOnlySettings",
+    "exampleTo" : "io.github.tlaplus.hardening.gen.rewrite.RuleFamily"
   }, {
     "from" : "cli",
     "to" : "signature",

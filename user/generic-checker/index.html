@@ -850,6 +850,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../bags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bags overrides
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../metamorphic-testing/" class="md-nav__link">
         
   
@@ -1482,7 +1510,7 @@ Apalache. FuzzTLA compares its verdicts with those of the other checkers in the 
 The checker is called <code>generic</code> in the checker list and the corpus, and it is described
 by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <h2 id="1-building-a-checker">1. Building a checker<a class="headerlink" href="#1-building-a-checker" title="Permanent link">&para;</a></h2>
-<p>The repository builds five checkers at pinned revisions:</p>
+<p>The repository builds seven checkers at pinned revisions:</p>
 <table>
 <thead>
 <tr>
@@ -1523,11 +1551,31 @@ by the <code>[generic]</code> table of <code>config.toml</code>.</p>
 <td><code>TLX_REV</code></td>
 <td>cargo and a C compiler</td>
 </tr>
+<tr>
+<td><a href="https://github.com/voiys/tiger-tla">ttla</a>, in Zig</td>
+<td><code>make ttla-build</code></td>
+<td><code>TTLA_REV</code></td>
+<td>Zig 0.16.0</td>
+</tr>
+<tr>
+<td><a href="https://github.com/miolini/irontla">IronTLA</a>, in LLVM IR</td>
+<td><code>make irontla-build</code></td>
+<td><code>IRONTLA_REV</code></td>
+<td>LLVM 18 or later with lld</td>
+</tr>
 </tbody>
 </table>
 <p>Each checker is staged under <code>target/checkers/&lt;checker&gt;-&lt;rev12&gt;</code>: a binary for
-Manyan, tla-rs, everystate and tlx, or a bundle directory for WarpSpec. To build another
-revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>.</p>
+Manyan, tla-rs, everystate, tlx, ttla and IronTLA, or a bundle directory for WarpSpec. To
+build another revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or-tag&gt;</code>.</p>
+<p>IronTLA has no aarch64 Linux target: <code>make irontla-build</code> builds its static x86-64 ELF on
+any host, which needs AVX2 to run. The ELF calls no libc, so on an arm64 Linux host it runs
+under Rosetta or <code>qemu-x86_64</code> without an x86-64 sysroot. Set <code>IRONTLA_LLVM_BIN</code> to the
+directory of <code>llvm-link</code>, <code>opt</code>, <code>llc</code> and <code>ld.lld</code> if they are not in <code>/usr/bin</code>.</p>
+<p>The <code>Generic checkers</code> workflow (<code>.github/workflows/generic-checkers.yml</code>) builds every
+checker at its pinned revision, one per job, and runs <code>init --generic</code> on every preset of
+section 2. It runs on changes to the <code>Makefile</code> or <code>generic/</code>, and weekly. A new checker
+gets an entry in its matrix.</p>
 <h2 id="2-initializing-a-corpus">2. Initializing a corpus<a class="headerlink" href="#2-initializing-a-corpus" title="Permanent link">&para;</a></h2>
 <p>A file with a <code>[generic]</code> table describes the checker. The repository ships these:</p>
 <table>
@@ -1565,6 +1613,14 @@ revision, pass the variable, as in <code>make manyan-build MANYAN_REV=&lt;sha-or
 <tr>
 <td><code>generic/tlx.toml</code></td>
 <td>tlx with TLC, in <code>-tlc</code> mode with one worker</td>
+</tr>
+<tr>
+<td><code>generic/ttla.toml</code></td>
+<td>ttla with TLC</td>
+</tr>
+<tr>
+<td><code>generic/irontla.toml</code></td>
+<td>IronTLA with TLC, in its interpreter</td>
 </tr>
 </tbody>
 </table>
@@ -1641,7 +1697,9 @@ checker without a limit, at the risk of an input that exhausts the host's memory
 that links a library through <code>INSTANCE</code>.</p>
 <p>FuzzTLA writes the module, the configuration file, and the <code>Apalache</code> and <code>Variants</code>
 modules that every generated module extends into a fresh working directory for each
-invocation, and removes the directory afterwards.</p>
+invocation, and removes the directory afterwards. With a diff-linked library, such as
+<code>libraries/recursion.toml</code>, it also writes the TLA<sup>+</sup> modules of the library's
+<code>classpath</code>, such as <code>RecursionTLC.tla</code>, which TLC reads from its class path.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>In the bounded mode of <code>generic/manyan-symbolic.toml</code>, Manyan rejects most generated
@@ -1723,13 +1781,18 @@ empty.</p>
 <p>Expect Manyan to differ from TLC on about one pbt entry in five on parsing alone, for
 example on <code>[A]_FALSE</code> (<a href="https://github.com/tlaplus/model-checker-hardening/blob/main/docs/decisions/0033-generic-checker.md#probe">ADR 0033</a>, P2).
 Known-defect signatures filter these out of the aggregator's failures.</p>
-<p>tla-rs <code>v0.24.11</code> checks a subset of TLA<sup>+</sup>. <code>generic/tla-rs.toml</code> sets
-<code>apalache = false</code>, because tla-rs cannot parse the bundled <code>Apalache.tla</code>. tla-rs still
-rejects two constructs of generated modules:
-- labels, which <code>[generator] ignore</code> can exclude with <code>label</code>;
-- <code>UNCHANGED (&lt;&lt;x&gt;&gt;)</code> and <code>[]([Next]_(&lt;&lt;x&gt;&gt;))</code>, the printer's forms, although it parses
-  <code>UNCHANGED &lt;&lt;x&gt;&gt;</code> and <code>[][Next]_&lt;&lt;x&gt;&gt;</code>.</p>
-<p>Until the second is resolved, tla-rs reports an error on almost every input.</p>
+<p>tla-rs checks a subset of TLA<sup>+</sup>. <code>generic/tla-rs.toml</code> sets <code>apalache = false</code>,
+because tla-rs cannot parse the bundled <code>Apalache.tla</code>. Since <code>3d9db21cd3fb</code> it parses labels
+and the printer's <code>UNCHANGED (&lt;&lt;x&gt;&gt;)</code> and <code>[]([Next]_(&lt;&lt;x&gt;&gt;))</code>, and a pbt corpus of 1000
+entries agrees with TLC on about four entries in five.</p>
+<p>IronTLA follows TLC's exit statuses and statistics line, so <code>generic/irontla.toml</code> keeps
+<code>errors = "exact"</code> and the state-count agreement. It sets <code>apalache = false</code>, because
+IronTLA rejects the definition <code>__x := __e</code> in the bundled <code>Apalache.tla</code>. It passes
+<code>--no-aot</code> and <code>--no-gpu</code>: by default a search past 4096 states compiles itself with the
+<code>llc</code> on <code>PATH</code>, or silently stays interpreted without one, and a host with a Vulkan GPU may
+move it there, so the code under test would depend on the host. In a pbt corpus of 200
+entries with <code>5b91dac5f619</code>, IronTLA agreed with TLC on 164 entries; 21 of the 28
+deviations were TLC's <a href="https://github.com/tlaplus/model-checker-hardening/blob/main/conformance/constant-false-invariant.md">constant-level <code>FALSE</code> invariant</a>.</p>
 <p>Findings cite the tool's revision, together with the FuzzTLA, TLC and Apalache versions.</p>
 <h2 id="5-warpspec-cpu-and-nvidia-gpu">5. WarpSpec CPU and NVIDIA GPU<a class="headerlink" href="#5-warpspec-cpu-and-nvidia-gpu" title="Permanent link">&para;</a></h2>
 <p><code>make warpspec-build</code> builds <code>warpspec</code> from the pinned <code>WARPSPEC_REV</code>; since v0.3.0 the
