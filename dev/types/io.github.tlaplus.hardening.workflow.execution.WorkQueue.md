@@ -1,6 +1,6 @@
 # `WorkQueue`
 
-`io.github.tlaplus.hardening.workflow.execution` · class · utility · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/295b13e07f143d976e48ae86a6a455db2c7a7a66/src/main/java/io/github/tlaplus/hardening/workflow/execution/WorkQueue.java#L15) · module [workflow](../modules/workflow.md)
+`io.github.tlaplus.hardening.workflow.execution` · class · utility · key · [source](https://github.com/tlaplus/model-checker-hardening/blob/5be28e197570ef7fbc90071d57ec157af84617c5/src/main/java/io/github/tlaplus/hardening/workflow/execution/WorkQueue.java#L15) · module [workflow](../modules/workflow.md)
 
 A close-aware multi-producer, multi-consumer queue; optionally ordered by priority.
 

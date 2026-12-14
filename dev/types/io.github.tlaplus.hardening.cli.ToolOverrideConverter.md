@@ -1,6 +1,6 @@
 # `ToolOverrideConverter`
 
-`io.github.tlaplus.hardening.cli` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/295b13e07f143d976e48ae86a6a455db2c7a7a66/src/main/java/io/github/tlaplus/hardening/cli/ToolOverrideConverter.java#L10) · module [cli](../modules/cli.md)
+`io.github.tlaplus.hardening.cli` · class · other · [source](https://github.com/tlaplus/model-checker-hardening/blob/5be28e197570ef7fbc90071d57ec157af84617c5/src/main/java/io/github/tlaplus/hardening/cli/ToolOverrideConverter.java#L10) · module [cli](../modules/cli.md)
 
 Reads a `--tool TOOL=FILE` option of `fuzztla init`, TOOL being a `[tools]` key.
 
