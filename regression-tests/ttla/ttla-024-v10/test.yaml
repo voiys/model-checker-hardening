@@ -3,5 +3,5 @@ variant: v10
 description: Next == x' = 1 - x, Prop == <>[][x' = x]_(<<1>>[2])
 module: LivenessError
 config: LivenessError.cfg
-exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 75, warpspec: 255}
-violations: [irontla, ttla]
+exit: {tlc: 255, everystate: 255, irontla: 75, manyan: 255, tla-rs: 255, tlx: 255, ttla: 255, warpspec: 255}
+violations: [irontla]
